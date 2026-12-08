@@ -1,0 +1,32 @@
+---
+title: "informe_spoon.Rmd"
+author: "Claudia Frías Cabello"
+date: "2026-12-08"
+output: 
+  github_document:
+    html_preview: FALSE
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, include = TRUE, message = FALSE, warning = FALSE)
+```
+
+Análisis reproducible sobre repositorio bifurcado.
+
+
+```{r}
+knitr::kable(head(women, 6), align = "c", caption = "Primeras observaciones")
+```
+
+```{r grafico}
+library(ggplot2)
+
+women |> 
+  ggplot(aes(x = height, y = weight))+
+  geom_jitter(width = 0.4)+
+  geom_smooth(method = "lm", se = FALSE, colour = "blue")
+
+
+```
+
+
